@@ -1,0 +1,147 @@
+/* Body */
+body {
+  background-color: #0d0d0d !important;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page title */
+.page-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #f5c542;
+  font-size: 1.8rem;
+}
+
+/* Card */
+.card {
+  background-color: #1a1a1a;
+  border: none;
+  border-radius: 1.2rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* Form controls */
+.form-control {
+  border-radius: 0.75rem;
+  border: 2px dashed #555;
+  background-color: #111;
+  color: #fff;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.form-control:focus {
+  background-color: #111;
+  color: #fff;
+  border-color: #f5c542;
+  box-shadow: 0 0 10px rgba(245, 197, 66, 0.5);
+}
+
+/* Buttons */
+.btn {
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background-color: #f5c542;
+  border-color: #f5c542;
+  color: #000;
+}
+
+.btn-primary:hover {
+  background-color: #e3b532;
+  border-color: #e3b532;
+  color: #000;
+  transform: translateY(-2px);
+}
+
+/* Bookmark row */
+.bookmark-row {
+  background: #1f1f1f;
+  border-radius: 1rem;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.bookmark-row:hover {
+  background: #2a2a2a;
+  transform: translateY(-3px);
+}
+
+.bookmark-row + .bookmark-row {
+  margin-top: 1rem;
+}
+
+/* Muted text */
+.muted {
+  color: #b5b5c2;
+  font-size: 0.9rem;
+}
+
+/* Search box */
+.search-box {
+  border: 2px dashed #555;
+  background-color: #111;
+  color: #fff;
+  border-radius: 0.75rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-box:focus {
+  border-color: #f5c542;
+  box-shadow: 0 0 8px rgba(245, 197, 66, 0.4);
+}
+
+/* Empty product */
+.emptyProduct {
+  color: #bbb;
+  font-size: 1rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+/* Coles container */
+.coles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Footer */
+.brand-foot {
+  color: #b5b5c2;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Gradient title inside form */
+.gradient-title {
+  background: linear-gradient(90deg, #f5c542, #e3b532);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Responsive grid for stack */
+@media (min-width: 992px) {
+  .stack {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 2rem;
+  }
+}
