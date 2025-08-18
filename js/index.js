@@ -6,6 +6,7 @@ let emptyProduct = document.querySelector(".emptyProduct");
 let names = document.getElementById("name");
 let site = document.getElementById("site"); // صححنا من "#site" لـ "site"
 let searchbox = document.querySelector(".search-box");
+const formMessage = document.getElementById("formMessage");
 // Global
 let productList = [];
 
@@ -18,19 +19,24 @@ if (localStorage.getItem("product") == null) {
 }
 
 // validateInputs
-function valditeteInputs(element) {
+function valditeteInputs() {
   let regex = {
     name: /^[\p{L}\d][\p{L}\d\s\-_.]{1,28}[\p{L}\d]$/u,
     site: /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/[\w-]*)*\/?$/,
   };
-  if (regex[element.id].test(element.value) == true) {
-    element.classList.add("is-valid");
-    element.classList.remove("is-invalid");
-    element.nextElementSibling.classList.add("d-none");
+  if (regex["name"].test(namebook.value.trim())) {
+    namebook.classList.add("is-valid");
+    namebook.classList.remove("is-invalid");
   } else {
-    element.classList.add("is-invalid");
-    element.classList.remove("is-valid");
-    element.nextElementSibling.classList.remove("d-none");
+    namebook.classList.add("is-invalid");
+    namebook.classList.remove("is-valid");
+  }
+  if (regex["site"].test(sitebook.value.trim())) {
+    sitebook.classList.add("is-valid");
+    sitebook.classList.remove("is-invalid");
+  } else {
+    sitebook.classList.add("is-invalid");
+    sitebook.classList.remove("is-valid");
   }
 }
 
@@ -144,8 +150,10 @@ subm.addEventListener("click", (e) => {
     site.classList.contains("is-valid")
   ) {
     addProducts();
+    formMessage.classList.add("d-none");
   } else {
-    alert("Please fix the errors before submitting!");
+    formMessage.textContent = "❌ Please fix the errors before submitting!";
+    formMessage.classList.remove("d-none"); // إظهار الرسالة
   }
 });
 searchbox.addEventListener("input", searchProducts);
